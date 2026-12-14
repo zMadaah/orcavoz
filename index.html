@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrçaVoz · Orçamento por áudio com Pix</title>
+<meta name="description" content="Fale o serviço, receba o orçamento em PDF com Pix pronto para mandar no WhatsApp.">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#15181d; --muted:#5f6670; --line:#e3e6ea; --brand:#0f9d58; --brand-ink:#fff; --danger:#c62828; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 16px 8px; max-width:720px; margin:0 auto; }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  main { max-width:720px; margin:0 auto; padding:8px 16px 48px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+  .card h2 { font-size:17px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  .step { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+  input, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; color:inherit; }
+  textarea { min-height:96px; resize:vertical; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  @media (max-width:520px){ .grid2 { grid-template-columns:1fr; } }
+  button { font:inherit; border-radius:8px; border:1px solid var(--line); background:#fff; padding:10px 14px; cursor:pointer; color:inherit; }
+  button.primary { background:var(--brand); color:var(--brand-ink); border-color:var(--brand); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .mic { width:100%; padding:18px; font-size:18px; font-weight:600; display:flex; justify-content:center; align-items:center; gap:10px; }
+  .mic.rec { background:var(--danger); border-color:var(--danger); color:#fff; }
+  .dot { width:12px; height:12px; border-radius:50%; background:currentColor; }
+  .mic.rec .dot { animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+  .hint { font-size:13px; color:var(--muted); margin-top:8px; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:12px; color:var(--muted); font-weight:500; padding:4px; }
+  td { padding:4px; vertical-align:top; }
+  td input { padding:8px; }
+  td.q { width:64px; } td.v { width:110px; } td.x { width:36px; }
+  @media (max-width:520px){
+    thead { display:none; }
+    #itens tr { display:grid; grid-template-columns:1fr 1fr 40px; gap:4px; padding:6px 0; border-bottom:1px solid var(--line); }
+    #itens td { padding:0; width:auto; }
+    #itens td:first-child { grid-column:1 / -1; }
+  }
+  .x button { padding:8px 10px; color:var(--danger); }
+  .total { display:flex; justify-content:space-between; font-size:20px; font-weight:700; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+  details summary { cursor:pointer; font-weight:600; }
+  .ok { color:var(--brand); font-size:13px; }
+  .hidden { display:none; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎙️ OrçaVoz</h1>
+  <p>Fale o serviço. Receba o orçamento em PDF com Pix, pronto para mandar no WhatsApp.</p>
+</header>
+<main>
+  <details class="card" id="perfilBox">
+    <summary>Seus dados <span id="perfilOk" class="ok"></span></summary>
+    <p class="hint">Preencha uma vez. Fica salvo só neste aparelho.</p>
+    <div class="grid2">
+      <div><label for="pNome">Seu nome ou empresa</label><input id="pNome" placeholder="Zé Elétrica"></div>
+      <div><label for="pFone">WhatsApp</label><input id="pFone" inputmode="tel" placeholder="(11) 98765-4321"></div>
+      <div><label for="pChave">Chave Pix</label><input id="pChave" placeholder="CPF, celular, e-mail ou chave aleatória"></div>
+      <div><label for="pTitular">Nome do titular do Pix</label><input id="pTitular" placeholder="José da Silva"></div>
+      <div><label for="pCidade">Cidade</label><input id="pCidade" placeholder="São Paulo"></div>
+      <div><label for="pDoc">CPF/CNPJ no orçamento (opcional)</label><input id="pDoc"></div>
+    </div>
+  </details>
+
+  <section class="card">
+    <h2><span class="step">1</span> Fale o orçamento</h2>
+    <button class="mic primary" id="micBtn"><span class="dot"></span><span id="micLbl">Toque para falar</span></button>
+    <p class="hint" id="micHint">Exemplo: "Cliente Maria Souza. Troca de 3 tomadas a 25 reais cada, instalação de chuveiro 150 reais, mão de obra 400 reais. Prazo de 2 dias."</p>
+    <label for="fala">O que você disse (pode corrigir ou digitar)</label>
+    <textarea id="fala" placeholder="Fale ou digite os serviços com os valores…"></textarea>
+    <div class="row"><button class="primary" id="montarBtn">Montar orçamento</button></div>
+  </section>
+
+  <section class="card hidden" id="orcBox">
+    <h2><span class="step">2</span> Confira os itens</h2>
+    <div class="grid2">
+      <div><label for="cliente">Cliente</label><input id="cliente" placeholder="Nome do cliente"></div>
+      <div><label for="prazo">Prazo de execução</label><input id="prazo" placeholder="2 dias"></div>
+    </div>
+    <table>
+      <thead><tr><th>Serviço</th><th>Qtd</th><th>Valor un. (R$)</th><th></th></tr></thead>
+      <tbody id="itens"></tbody>
+    </table>
+    <div class="row"><button id="addBtn">+ Adicionar item</button></div>
+    <label for="obs">Observações</label>
+    <input id="obs" placeholder="Material por conta do cliente, garantia de 90 dias…">
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+  </section>
+
+  <section class="card hidden" id="envBox">
+    <h2><span class="step">3</span> Envie para o cliente</h2>
+    <div class="row">
+      <button class="primary" id="shareBtn">Enviar PDF no WhatsApp</button>
+      <button id="dlBtn">Baixar PDF</button>
+    </div>
+    <p class="hint" id="envHint">O PDF vai com o QR Code e o Pix copia e cola com o valor total.</p>
+  </section>
+</main>
+<footer>OrçaVoz · versão beta · seus dados ficam só no seu aparelho</footer>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="core.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const PERFIL = ['pNome','pFone','pChave','pTitular','pCidade','pDoc'];
+
+// ---------- perfil ----------
+function loadPerfil() {
+  const p = JSON.parse(localStorage.getItem('orcavoz.perfil') || '{}');
+  PERFIL.forEach(k => $(k).value = p[k] || '');
+  const ok = p.pNome && p.pChave;
+  $('perfilOk').textContent = ok ? '✓ salvo' : '';
+  if (!ok) $('perfilBox').open = true;
+}
+function savePerfil() {
+  const p = {}; PERFIL.forEach(k => p[k] = $(k).value.trim());
+  localStorage.setItem('orcavoz.perfil', JSON.stringify(p));
+  $('perfilOk').textContent = p.pNome && p.pChave ? '✓ salvo' : '';
+}
+PERFIL.forEach(k => $(k).addEventListener('change', savePerfil));
+loadPerfil();
+
+// ---------- voz ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recording = false, baseText = '';
+if (!SR) {
+  $('micBtn').disabled = true;
+  $('micLbl').textContent = 'Microfone indisponível neste navegador';
+  $('micHint').textContent = 'Use o Chrome (Android ou computador) para falar, ou digite abaixo. No iPhone, toque no microfone do teclado para ditar.';
+} else {
+  rec = new SR();
+  rec.lang = 'pt-BR'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e => {
+    let finalTxt = '', interim = '';
+    for (let i = 0; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) finalTxt += t + ' '; else interim += t;
+    }
+    $('fala').value = (baseText + ' ' + finalTxt + interim).trim();
+  };
+  rec.onend = () => { if (recording) { try { rec.start(); } catch (_) {} } };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      stopRec(); alert('Permita o uso do microfone para falar o orçamento.');
+    }
+  };
+}
+function stopRec() {
+  recording = false; rec && rec.stop();
+  $('micBtn').classList.remove('rec'); $('micLbl').textContent = 'Toque para falar';
+}
+$('micBtn').onclick = () => {
+  if (recording) { stopRec(); montar(); return; }
+  baseText = $('fala').value.trim();
+  recording = true; rec.start();
+  $('micBtn').classList.add('rec'); $('micLbl').textContent = 'Gravando… toque para terminar';
+};
+
+// ---------- itens ----------
+let items = [];
+function renderItens() {
+  const tb = $('itens'); tb.innerHTML = '';
+  items.forEach((it, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><input placeholder="Serviço" aria-label="Serviço"></td><td class="q"><input inputmode="numeric" placeholder="Qtd" aria-label="Quantidade"></td><td class="v"><input inputmode="decimal" placeholder="Valor R$" aria-label="Valor unitário"></td><td class="x"><button aria-label="Remover">✕</button></td>`;
+    const [d, q, v] = tr.querySelectorAll('input');
+    d.value = it.desc; q.value = it.qty; v.value = it.unit ? it.unit.toFixed(2).replace('.', ',') : '';
+    d.oninput = () => { it.desc = d.value; };
+    q.oninput = () => { it.qty = parseFloat(q.value.replace(',', '.')) || 0; total(); };
+    v.oninput = () => { it.unit = parseFloat(v.value.replace(/\./g, '').replace(',', '.')) || 0; total(); };
+    tr.querySelector('button').onclick = () => { items.splice(i, 1); renderItens(); };
+    tb.appendChild(tr);
+  });
+  total();
+}
+function total() {
+  const t = items.reduce((s, it) => s + it.qty * it.unit, 0);
+  $('total').textContent = brl(t);
+  return Math.round(t * 100) / 100;
+}
+function montar() {
+  const txt = $('fala').value.trim();
+  if (!txt) { $('fala').focus(); return; }
+  const r = OrcaCore.parseTranscript(txt);
+  items = r.items.length ? r.items : [{ desc: '', qty: 1, unit: 0 }];
+  if (r.cliente) $('cliente').value = r.cliente;
+  if (r.prazo) $('prazo').value = r.prazo;
+  renderItens();
+  $('orcBox').classList.remove('hidden'); $('envBox').classList.remove('hidden');
+  $('orcBox').scrollIntoView({ behavior: 'smooth' });
+}
+$('montarBtn').onclick = montar;
+$('addBtn').onclick = () => { items.push({ desc: '', qty: 1, unit: 0 }); renderItens(); };
+
+// ---------- PDF ----------
+function nextNumero() {
+  const n = (parseInt(localStorage.getItem('orcavoz.n') || '0', 10) || 0) + 1;
+  localStorage.setItem('orcavoz.n', n);
+  return n;
+}
+function buildPdf() {
+  savePerfil();
+  const p = JSON.parse(localStorage.getItem('orcavoz.perfil') || '{}');
+  const valid = items.filter(it => it.desc.trim() || it.unit);
+  if (!valid.length) { alert('Adicione pelo menos um item.'); return null; }
+  if (!p.pNome || !p.pChave) { $('perfilBox').open = true; $('perfilBox').scrollIntoView({ behavior: 'smooth' }); alert('Preencha seu nome e sua chave Pix em "Seus dados".'); return null; }
+  const tot = total();
+  const num = nextNumero();
+  const numStr = String(num).padStart(4, '0');
+  const hoje = new Date();
+  const validade = new Date(hoje.getTime() + 7 * 864e5);
+  const pix = OrcaCore.pixPayload({ key: p.pChave, name: p.pTitular || p.pNome, city: p.pCidade, amount: tot, txid: 'ORC' + numStr });
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, M = 18;
+  let y = 20;
+  doc.setFillColor(15, 157, 88); doc.rect(0, 0, W, 6, 'F');
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text(p.pNome, M, y + 4);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(95);
+  const contato = [p.pFone && 'WhatsApp ' + p.pFone, p.pDoc, p.pCidade].filter(Boolean).join(' · ');
+  if (contato) doc.text(contato, M, y + 10);
+  doc.setTextColor(20); doc.setFontSize(12); doc.setFont('helvetica', 'bold');
+  doc.text('ORÇAMENTO Nº ' + numStr, W - M, y + 4, { align: 'right' });
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+  doc.text('Data: ' + hoje.toLocaleDateString('pt-BR'), W - M, y + 10, { align: 'right' });
+  y += 22;
+  doc.setDrawColor(227); doc.line(M, y, W - M, y); y += 8;
+  const cliente = $('cliente').value.trim();
+  if (cliente) { doc.setFontSize(11); doc.text('Cliente: ' + cliente, M, y); y += 8; }
+
+  // tabela
+  doc.setFillColor(246, 247, 249); doc.rect(M, y - 5, W - 2 * M, 8, 'F');
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+  doc.text('Serviço', M + 2, y); doc.text('Qtd', 128, y, { align: 'right' });
+  doc.text('Valor un.', 158, y, { align: 'right' }); doc.text('Subtotal', W - M - 2, y, { align: 'right' });
+  y += 9; doc.setFont('helvetica', 'normal');
+  valid.forEach(it => {
+    const lines = doc.splitTextToSize(it.desc || 'Serviço', 95);
+    if (y + lines.length * 5 > 250) { doc.addPage(); y = 20; }
+    doc.text(lines, M + 2, y);
+    doc.text(String(it.qty), 128, y, { align: 'right' });
+    doc.text(brl(it.unit), 158, y, { align: 'right' });
+    doc.text(brl(it.qty * it.unit), W - M - 2, y, { align: 'right' });
+    y += lines.length * 5 + 3;
+    doc.setDrawColor(235); doc.line(M, y - 2, W - M, y - 2); y += 2;
+  });
+  y += 2;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
+  doc.text('TOTAL', 120, y); doc.text(brl(tot), W - M - 2, y, { align: 'right' });
+  y += 10; doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+  const prazo = $('prazo').value.trim(), obs = $('obs').value.trim();
+  if (prazo) { doc.text('Prazo de execução: ' + prazo, M, y); y += 6; }
+  doc.text('Validade do orçamento: ' + validade.toLocaleDateString('pt-BR'), M, y); y += 6;
+  if (obs) { const l = doc.splitTextToSize('Observações: ' + obs, W - 2 * M); doc.text(l, M, y); y += l.length * 5 + 1; }
+
+  // Pix
+  if (y > 200) { doc.addPage(); y = 20; }
+  y += 6;
+  doc.setDrawColor(15, 157, 88); doc.setLineWidth(0.6); doc.roundedRect(M, y, W - 2 * M, 62, 3, 3); doc.setLineWidth(0.2);
+  const qr = qrcode(0, 'M'); qr.addData(pix); qr.make();
+  const n = qr.getModuleCount(), size = 50, cell = size / n, qx = M + 6, qy = y + 6;
+  doc.setFillColor(0, 0, 0);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) doc.rect(qx + c * cell, qy + r * cell, cell + 0.02, cell + 0.02, 'F');
+  const tx = qx + size + 8;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(15, 157, 88);
+  doc.text('Pague com Pix', tx, y + 12);
+  doc.setTextColor(20); doc.setFontSize(11); doc.text(brl(tot), tx, y + 19);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(95);
+  doc.text('Abra o app do banco, escolha Pix > Ler QR Code,', tx, y + 26);
+  doc.text('ou copie o código abaixo (Pix copia e cola):', tx, y + 31);
+  doc.setFont('courier', 'normal'); doc.setFontSize(6.5); doc.setTextColor(20);
+  doc.text(doc.splitTextToSize(pix, W - M - 6 - tx), tx, y + 37);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(95);
+  doc.text('Recebedor: ' + (p.pTitular || p.pNome) + ' · Chave: ' + p.pChave, tx, y + 57);
+
+  // rodapé viral
+  doc.setFontSize(8); doc.setTextColor(140);
+  doc.text('Orçamento feito por voz em 1 minuto com OrçaVoz. Faça o seu grátis.', W / 2, 288, { align: 'center' });
+
+  const fname = `Orcamento-${numStr}${cliente ? '-' + cliente.replace(/\s+/g, '-') : ''}.pdf`;
+  return { doc, fname, tot, cliente, pix, p };
+}
+$('dlBtn').onclick = () => { const r = buildPdf(); if (r) r.doc.save(r.fname); };
+$('shareBtn').onclick = async () => {
+  const r = buildPdf(); if (!r) return;
+  const blob = r.doc.output('blob');
+  const file = new File([blob], r.fname, { type: 'application/pdf' });
+  const msg = `Olá${r.cliente ? ' ' + r.cliente.split(' ')[0] : ''}! Segue o orçamento de ${brl(r.tot)}. Para aprovar, é só pagar pelo Pix do PDF. ${r.p.pNome}`;
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: msg }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  r.doc.save(r.fname);
+  $('envHint').textContent = 'PDF baixado. Abrimos o WhatsApp com a mensagem; anexe o PDF na conversa.';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg + '\n\nPix copia e cola:\n' + r.pix), '_blank');
+};
+</script>
+</body>
+</html>
