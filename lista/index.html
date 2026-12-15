@@ -93,11 +93,18 @@
   details p { color:var(--muted); margin:8px 0 0; }
   footer { padding:32px 0 48px; color:var(--muted); font-size:14px; text-align:center; }
   @media (max-width:760px){ .hero { grid-template-columns:1fr; } .steps { grid-template-columns:1fr; } .form { grid-template-columns:1fr; } }
-  .pro { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start; }
+  .pro { display:grid; grid-template-columns:1fr 1.12fr 1fr; gap:20px; align-items:center; }
+  .plan.off { border:1px solid var(--line); }
+  .plan .note { font-size:14px; color:var(--muted); }
+  .plan .day { display:inline-block; background:var(--soft); color:var(--brand-dark); font-weight:700; font-size:14px; padding:4px 10px; border-radius:8px; margin-top:6px; }
+  .plan.top { padding:34px 28px; box-shadow:0 18px 40px rgba(15,157,88,.18); }
+  .ciclo { display:inline-flex; border:1px solid var(--line); border-radius:99px; padding:4px; background:#fff; margin-bottom:24px; }
+  .ciclo button { width:auto; background:none; color:var(--muted); padding:8px 16px; border-radius:99px; font-size:15px; }
+  .ciclo button[aria-pressed="true"] { background:var(--ink); color:#fff; }
   .plan { background:#fff; border:2px solid var(--brand); border-radius:16px; padding:28px; position:relative; }
   .plan .tag { position:absolute; top:-14px; left:24px; background:var(--brand); color:#fff; font-size:13px; font-weight:700; padding:4px 10px; border-radius:99px; letter-spacing:.3px; }
   .price { font-size:44px; font-weight:800; letter-spacing:-1px; margin:8px 0 4px; }
-  .price small { font-size:17px; font-weight:500; color:var(--muted); }
+  .price small { display:block; font-size:16px; font-weight:500; color:var(--muted); letter-spacing:0; margin-top:2px; }
   .plan ul { margin:16px 0 20px; padding-left:20px; } .plan li { margin:6px 0; }
   .free { background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:28px; }
   .pick { display:flex; gap:8px; flex-wrap:wrap; } .pick label { margin:0; }
@@ -105,7 +112,7 @@
   .pick span { display:inline-block; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); cursor:pointer; font-size:15px; }
   .pick input:checked + span { border-color:var(--brand); background:var(--soft); color:var(--brand-dark); font-weight:700; }
   .pick input:focus-visible + span { outline:2px solid var(--brand); outline-offset:2px; }
-  @media (max-width:760px){ .pro { grid-template-columns:1fr; } }
+  @media (max-width:860px){ .pro { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -158,32 +165,54 @@
 
 <section id="pro">
   <div class="wrap">
-    <h2>Em breve: OrçaVoz Pro</h2>
-    <p class="lead">Para quem quer fechar mais e receber melhor. O que você usa hoje continua grátis.</p>
+    <h2>Planos do OrçaVoz</h2>
+    <p class="lead">Hoje o OrçaVoz é grátis e sem limite. Quando os planos pagos chegarem, o grátis fica com até 5 orçamentos por mês. Entre na lista e garanta o preço de fundador.</p>
+    <div class="ciclo" role="group" aria-label="Forma de pagamento">
+      <button type="button" data-ciclo="mes" aria-pressed="true">Mensal</button>
+      <button type="button" data-ciclo="ano" aria-pressed="false">Anual (2 meses grátis)</button>
+    </div>
     <div class="pro">
-      <div class="plan">
-        <div class="tag">PREÇO DE FUNDADOR</div>
-        <h3 style="margin:8px 0 0;font-size:22px">OrçaVoz Pro</h3>
-        <div class="price"><span id="preco">R$ 29</span><small> por mês</small></div>
-        <div class="small">Primeiro mês grátis para quem entrar na lista. Cancele quando quiser.</div>
+      <div class="plan off">
+        <h3 style="margin:0;font-size:20px">Equipe</h3>
+        <div class="note">Para quem tem ajudantes</div>
+        <div class="price" data-p="97"></div>
         <ul>
+          <li>Tudo do Pro</li>
+          <li><b>Até 3 profissionais</b> na mesma conta</li>
+          <li>Agenda e orçamentos da equipe juntos</li>
+          <li>Suporte prioritário no WhatsApp</li>
+        </ul>
+        <a class="btn ghost escolher" data-plano="Equipe" href="#lista" style="display:block;text-align:center">Quero o Equipe</a>
+      </div>
+      <div class="plan top">
+        <div class="tag">RECOMENDADO</div>
+        <h3 style="margin:0;font-size:22px">Pro</h3>
+        <div class="note">Para fechar mais e receber melhor</div>
+        <div class="price" data-p="PRO"></div>
+        <div class="day" id="dia"></div>
+        <ul>
+          <li>Orçamentos ilimitados</li>
+          <li><b>Sua logo e suas cores</b> no PDF</li>
           <li><b>Aviso quando o cliente abre</b> o orçamento</li>
           <li><b>Lembrete automático</b> para quem não respondeu</li>
-          <li><b>Sua logo e suas cores</b> no PDF</li>
           <li><b>Cliente parcela no cartão</b> e você recebe o sinal no Pix</li>
           <li><b>Controle do que fechou e recebeu</b>, com relatório para o MEI</li>
-          <li>Orçamentos ilimitados</li>
         </ul>
-        <a class="btn primary" href="#lista" id="quero-pro" style="display:block;text-align:center">Quero o Pro</a>
+        <a class="btn primary escolher" data-plano="Pro" href="#lista" style="display:block;text-align:center">Testar 7 dias grátis</a>
+        <div class="small" style="margin-top:8px;text-align:center">Avisamos 2 dias antes de cobrar. Cancele com um toque.</div>
       </div>
-      <div class="free">
-        <h3 style="margin:0 0 4px;font-size:20px">Grátis</h3>
-        <div class="price" style="font-size:32px">R$ 0</div>
-        <ul style="padding-left:20px;margin:12px 0 0">
-          <li>Orçamento por voz</li><li>PDF com QR Code Pix</li><li>Envio pelo WhatsApp</li><li>Sem cadastro</li>
+      <div class="plan off">
+        <h3 style="margin:0;font-size:20px">Essencial</h3>
+        <div class="note">Só o básico, sem limite</div>
+        <div class="price" data-p="ESS"></div>
+        <ul>
+          <li>Orçamentos ilimitados</li>
+          <li>Sua logo e suas cores no PDF</li>
         </ul>
+        <a class="btn ghost escolher" data-plano="Essencial" href="#lista" style="display:block;text-align:center">Quero o Essencial</a>
       </div>
     </div>
+    <p class="small" style="margin-top:16px">Preço final, sem taxa de adesão nem cobrança extra. O plano grátis continua grátis.</p>
   </div>
 </section>
 
@@ -199,11 +228,12 @@
       <div><label for="cidade">Cidade</label><input id="cidade" required autocomplete="address-level2"></div>
       <div><label for="orc">Quantos orçamentos manda por semana?</label>
         <select id="orc"><option>1 a 5</option><option>6 a 15</option><option>Mais de 15</option></select></div>
-      <div class="full"><label>Você assinaria o Pro por <b id="preco2">R$ 29</b> por mês?</label>
+      <div class="full"><label>Qual plano você escolheria?</label>
         <div class="pick" role="radiogroup">
-          <label><input type="radio" name="pro" value="sim"><span>Sim, assinaria</span></label>
-          <label><input type="radio" name="pro" value="talvez mais barato"><span>Só se fosse mais barato</span></label>
-          <label><input type="radio" name="pro" value="nao"><span>Não, o grátis me basta</span></label>
+          <label><input type="radio" name="plano" value="Grátis"><span>Grátis</span></label>
+          <label><input type="radio" name="plano" value="Essencial"><span>Essencial</span></label>
+          <label><input type="radio" name="plano" value="Pro"><span>Pro</span></label>
+          <label><input type="radio" name="plano" value="Equipe"><span>Equipe</span></label>
         </div></div>
       <div class="full"><label for="pagaria">Quanto seria justo por mês, na sua opinião?</label>
         <select id="pagaria"><option value="">Prefiro não dizer</option><option>R$ 9</option><option>R$ 19</option><option>R$ 29</option><option>R$ 39</option><option>R$ 49 ou mais</option></select></div>
@@ -232,16 +262,35 @@
 // E-mail que recebe as inscrições (via FormSubmit: na 1ª inscrição chega um e-mail de ativação; depois pode trocar pelo código aleatório que eles enviam).
 const WAITLIST_EMAIL = "";
 const APP_URL = "https://zmadaah.github.io/orcavoz/";
-// Teste de preço: cada visitante vê um dos 3 preços, sempre o mesmo no mesmo aparelho.
-const PRECOS = [19, 29, 39];
+const v = id => document.getElementById(id).value.trim();
+// Teste de preço: cada visitante vê um preço do Pro, sempre o mesmo no mesmo aparelho.
+// O Essencial (plano isca) custa só R$ 5 a menos e entrega bem menos; o Equipe (âncora) aparece primeiro.
+const PRECOS = [19.9, 29.9, 39.9];
 let PRECO = +localStorage.getItem("ov_preco");
 if (!PRECOS.includes(PRECO)) { PRECO = PRECOS[Math.floor(Math.random() * PRECOS.length)]; localStorage.setItem("ov_preco", PRECO); }
-document.getElementById("preco").textContent = document.getElementById("preco2").textContent = "R$ " + PRECO;
-document.getElementById("quero-pro").addEventListener("click", () => {
-  localStorage.setItem("ov_click_pro", "1");
-  const r = document.querySelector('input[name="pro"][value="sim"]'); if (r) r.checked = true;
-});
-const v = id => document.getElementById(id).value.trim();
+const brl = n => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let CICLO = "mes";
+function pintaPrecos() {
+  document.querySelectorAll(".price[data-p]").forEach(el => {
+    const k = el.dataset.p, mes = k === "PRO" ? PRECO : k === "ESS" ? PRECO - 5 : +k;
+    el.innerHTML = CICLO === "mes"
+      ? `R$ ${brl(mes)}<small> por mês</small>`
+      : `R$ ${brl(mes * 10 / 12)}<small> por mês, cobrado R$ ${brl(mes * 10)} por ano</small>`;
+  });
+  const dia = (CICLO === "mes" ? PRECO : PRECO * 10 / 12) / 30;
+  document.getElementById("dia").textContent = dia < 1 ? "Menos de R$ 1 por dia" : `R$ ${brl(dia)} por dia`;
+}
+document.querySelectorAll(".ciclo button").forEach(bt => bt.addEventListener("click", () => {
+  CICLO = bt.dataset.ciclo;
+  document.querySelectorAll(".ciclo button").forEach(x => x.setAttribute("aria-pressed", x === bt));
+  pintaPrecos();
+}));
+pintaPrecos();
+let CLICOU = "nenhum";
+document.querySelectorAll(".escolher").forEach(bt => bt.addEventListener("click", () => {
+  CLICOU = bt.dataset.plano;
+  const r = document.querySelector(`input[name="plano"][value="${CLICOU}"]`); if (r) r.checked = true;
+}));
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const btn = document.getElementById("btn");
@@ -253,8 +302,8 @@ document.getElementById("f").addEventListener("submit", async e => {
       body: JSON.stringify({ _subject: "Nova inscrição OrçaVoz: " + v("prof"), _template: "table", _captcha: "false",
         nome: v("nome"), email: v("email"), profissao: v("prof"), cidade: v("cidade"), orcamentos_semana: v("orc"),
         origem: new URLSearchParams(location.search).get("ref") || "direto",
-        preco_visto: "R$ " + PRECO, clicou_quero_pro: localStorage.getItem("ov_click_pro") ? "sim" : "nao",
-        assinaria_pro: (document.querySelector('input[name="pro"]:checked') || {}).value || "sem resposta", preco_justo: v("pagaria") || "sem resposta" })
+        preco_pro_visto: "R$ " + brl(PRECO), ciclo_visto: CICLO, clicou_no_plano: CLICOU,
+        plano_escolhido: (document.querySelector('input[name="plano"]:checked') || {}).value || "sem resposta", preco_justo: v("pagaria") || "sem resposta" })
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
