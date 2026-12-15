@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrçaVoz: orçamento por áudio com Pix para eletricista, encanador e pedreiro</title>
+<meta name="description" content="Fale o serviço em voz alta e mande no WhatsApp um orçamento em PDF com QR Code Pix. Grátis, sem cadastro, os dados ficam no seu celular. Entre na lista de espera da versão no WhatsApp.">
+<link rel="canonical" href="https://zmadaah.github.io/orcavoz/lista/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OrçaVoz: fale o orçamento, mande com Pix">
+<meta property="og:description" content="Orçamento em PDF com QR Pix em 1 minuto, falando. Grátis e sem cadastro.">
+<meta property="og:url" content="https://zmadaah.github.io/orcavoz/lista/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0f9d58">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "OrçaVoz",
+      "url": "https://zmadaah.github.io/orcavoz/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iPhone",
+      "inLanguage": "pt-BR",
+      "description": "Aplicativo web gratuito para prestadores de serviço: fale o orçamento, confira os itens e envie pelo WhatsApp um PDF com QR Code Pix e Pix copia e cola.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "audience": { "@type": "Audience", "audienceType": "Eletricistas, encanadores, pedreiros, pintores, técnicos de ar-condicionado, diaristas e outros autônomos" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Como fazer um orçamento pelo WhatsApp rápido?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No OrçaVoz você aperta o microfone e fala, por exemplo: 'trocar tomada, 3 vezes 40 reais, mão de obra 150'. Ele monta o orçamento, gera um PDF com QR Code Pix e abre o WhatsApp para enviar ao cliente. Leva cerca de 1 minuto." } },
+        { "@type": "Question", "name": "O OrçaVoz é grátis?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. A versão web é gratuita e não pede cadastro." } },
+        { "@type": "Question", "name": "Meus dados e minha chave Pix ficam seguros?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Os dados ficam só no seu celular (armazenamento local do navegador). O OrçaVoz não tem servidor, não cria conta e não recebe pagamentos: o Pix vai direto para a sua chave." } },
+        { "@type": "Question", "name": "Funciona no iPhone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Funciona. No Android o microfone do Chrome é usado direto; no iPhone use o botão de ditado do teclado para falar." } },
+        { "@type": "Question", "name": "Qual a diferença da lista de espera?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A lista de espera é para a versão dentro do WhatsApp: você manda um áudio para o número do OrçaVoz e recebe o PDF com Pix de volta na conversa, sem abrir site." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#15181d; --muted:#5f6670; --line:#e3e6ea; --brand:#0f9d58; --brand-dark:#0b7a44; --soft:#e8f5ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  a { color:var(--brand-dark); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-.3px; }
+  .logo span { color:var(--brand); }
+  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; padding:32px 0 48px; }
+  h1 { font-size:clamp(30px,5vw,46px); line-height:1.1; margin:0 0 16px; letter-spacing:-.8px; }
+  .lead { font-size:19px; color:var(--muted); margin:0 0 24px; }
+  .btn { display:inline-block; text-decoration:none; font-weight:700; padding:14px 20px; border-radius:10px; border:2px solid var(--brand); }
+  .btn.primary { background:var(--brand); color:#fff; }
+  .btn.ghost { color:var(--brand-dark); background:#fff; }
+  .ctas { display:flex; gap:12px; flex-wrap:wrap; }
+  .trust { display:flex; gap:16px; flex-wrap:wrap; margin-top:20px; font-size:14px; color:var(--muted); }
+  .trust b { color:var(--ink); }
+  .phone { background:#e5ddd5; border-radius:28px; border:10px solid #15181d; padding:16px 12px; font-size:14px; max-width:320px; margin:0 auto; box-shadow:0 20px 40px rgba(0,0,0,.15); }
+  .bubble { background:#dcf8c6; border-radius:10px; padding:8px 10px; margin:8px 0 8px auto; max-width:88%; }
+  .bubble.in { background:#fff; margin:8px auto 8px 0; }
+  .audio { display:flex; align-items:center; gap:8px; }
+  .wave { flex:1; height:18px; background:repeating-linear-gradient(90deg,#0f9d58 0 3px,transparent 3px 6px); opacity:.6; border-radius:3px; }
+  .pdf { display:flex; gap:8px; align-items:center; }
+  .pdf i { font-style:normal; background:#c62828; color:#fff; font-size:11px; font-weight:700; padding:6px 5px; border-radius:4px; }
+  .small { font-size:12px; color:var(--muted); }
+  section { padding:48px 0; }
+  section.alt { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  h2 { font-size:clamp(24px,3.5vw,32px); margin:0 0 24px; letter-spacing:-.4px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .alt .card { background:var(--bg); }
+  .num { display:inline-grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--brand); color:#fff; font-weight:700; margin-bottom:8px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:16px; }
+  .profs { display:flex; flex-wrap:wrap; gap:8px; }
+  .profs span { background:var(--soft); color:var(--brand-dark); padding:6px 12px; border-radius:99px; font-size:15px; font-weight:600; }
+  .form { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .form .full { grid-column:1/-1; }
+  label { display:block; font-size:14px; color:var(--muted); margin-bottom:4px; }
+  input, select { width:100%; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; background:#fff; color:inherit; }
+  button { font:inherit; font-weight:700; padding:14px; border-radius:10px; border:0; background:var(--brand); color:#fff; cursor:pointer; width:100%; }
+  .ok { display:none; background:var(--soft); border:1px solid #b7e1c8; padding:16px; border-radius:12px; margin-top:16px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--muted); margin:8px 0 0; }
+  footer { padding:32px 0 48px; color:var(--muted); font-size:14px; text-align:center; }
+  @media (max-width:760px){ .hero { grid-template-columns:1fr; } .steps { grid-template-columns:1fr; } .form { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="logo">Orça<span>Voz</span></div><a href="../" class="small">Abrir o app</a></nav>
+
+  <div class="hero">
+    <div>
+      <h1>Fale o orçamento. Mande no WhatsApp com Pix.</h1>
+      <p class="lead">Para eletricista, encanador, pedreiro e todo autônomo que perde cliente porque demora para mandar preço. Você fala, o OrçaVoz monta o PDF com QR Code Pix em cerca de 1 minuto.</p>
+      <div class="ctas">
+        <a class="btn primary" href="../" id="cta-app">Fazer um orçamento agora, grátis</a>
+        <a class="btn ghost" href="#lista">Entrar na lista do WhatsApp</a>
+      </div>
+      <div class="trust">
+        <div><b>Sem cadastro.</b> Abriu, usou.</div>
+        <div><b>Seus dados ficam no seu celular.</b></div>
+        <div><b>O Pix cai direto na sua chave.</b></div>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="bubble"><div class="audio">▶ <div class="wave"></div> 0:14</div>
+        <div class="small">"Cliente Dona Márcia. Trocar 3 tomadas a 40 cada, mão de obra 150, prazo 2 dias."</div></div>
+      <div class="bubble"><div class="pdf"><i>PDF</i><div><b>Orçamento #012</b><br><span class="small">Total R$ 270,00 · QR Pix incluso</span></div></div></div>
+      <div class="bubble in">Fechado! Já paguei o sinal no Pix 👍</div>
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="card"><div class="num">1</div><h3>Fale</h3><p>Aperte o microfone e diga os serviços e valores, do jeito que você fala com o cliente. "Conto", "cada" e valor por extenso funcionam.</p></div>
+      <div class="card"><div class="num">2</div><h3>Confira</h3><p>O OrçaVoz separa os itens e soma o total. Você ajusta o que precisar com um toque.</p></div>
+      <div class="card"><div class="num">3</div><h3>Envie</h3><p>Sai um PDF com seu nome, QR Code Pix e Pix copia e cola. Um toque abre o WhatsApp para você mandar ao cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Feito para quem trabalha na rua</h2>
+    <div class="profs">
+      <span>Eletricista</span><span>Encanador</span><span>Pedreiro</span><span>Pintor</span><span>Ar-condicionado</span><span>Marido de aluguel</span><span>Gesseiro</span><span>Serralheiro</span><span>Diarista</span><span>Jardineiro</span><span>Técnico de celular</span><span>Mecânico</span>
+    </div>
+    <p class="lead" style="margin-top:20px">Orçamento bonito passa confiança. Cliente que recebe PDF com Pix na hora responde mais rápido e paga o sinal mais fácil.</p>
+  </div>
+</section>
+
+<section class="alt" id="lista">
+  <div class="wrap">
+    <h2>Lista de espera: OrçaVoz dentro do WhatsApp</h2>
+    <p class="lead">Em breve: você manda um áudio para o número do OrçaVoz e recebe o PDF com Pix de volta na conversa, sem abrir site. Os primeiros da lista usam de graça e ajudam a decidir o que vem a seguir.</p>
+    <form class="form" id="f">
+      <div><label for="nome">Seu nome</label><input id="nome" required autocomplete="name"></div>
+      <div><label for="prof">Profissão</label>
+        <select id="prof" required><option value="">Escolha</option><option>Eletricista</option><option>Encanador</option><option>Pedreiro</option><option>Pintor</option><option>Ar-condicionado</option><option>Marido de aluguel</option><option>Diarista</option><option>Mecânico</option><option>Outra</option></select></div>
+      <div><label for="cidade">Cidade</label><input id="cidade" required autocomplete="address-level2"></div>
+      <div><label for="orc">Quantos orçamentos manda por semana?</label>
+        <select id="orc"><option>1 a 5</option><option>6 a 15</option><option>Mais de 15</option></select></div>
+      <div class="full"><button type="submit">Quero entrar na lista pelo WhatsApp</button>
+        <p class="small">Ao tocar, abrimos o WhatsApp com sua mensagem pronta para você enviar. Nada é salvo neste site. Você pode sair da lista a qualquer momento respondendo "sair".</p></div>
+    </form>
+    <div class="ok" id="ok"><b>Quase lá!</b> Envie a mensagem que abriu no WhatsApp para confirmar.
+      Conhece outro profissional que sofre com orçamento? <a href="#" id="share">Mande o OrçaVoz para ele</a>.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como fazer um orçamento pelo WhatsApp rápido?</summary><p>Aperte o microfone no OrçaVoz e fale, por exemplo: "trocar tomada, 3 vezes 40 reais, mão de obra 150". Ele monta o orçamento, gera o PDF com QR Code Pix e abre o WhatsApp para enviar. Leva cerca de 1 minuto.</p></details>
+    <details><summary>É grátis mesmo?</summary><p>Sim. A versão web é gratuita e não pede cadastro.</p></details>
+    <details><summary>Meus dados e minha chave Pix ficam seguros?</summary><p>Ficam só no seu celular. O OrçaVoz não tem servidor, não cria conta e não recebe dinheiro: o Pix vai direto para a sua chave, e o cliente vê seu nome no app do banco antes de pagar.</p></details>
+    <details><summary>Funciona no iPhone?</summary><p>Funciona. No Android o microfone do Chrome é usado direto. No iPhone, use o botão de ditado do teclado para falar.</p></details>
+    <details><summary>Preciso de CNPJ ou MEI?</summary><p>Não. Basta ter uma chave Pix (CPF, celular, e-mail ou aleatória).</p></details>
+  </div>
+</section>
+
+<footer>OrçaVoz · feito no Brasil para quem trabalha com as mãos · <a href="../">Abrir o app</a></footer>
+
+<script>
+// Número que recebe a lista de espera (DDI+DDD+número, só dígitos). Ex.: 5511999999999
+const WAITLIST_WHATSAPP = "";
+const APP_URL = "https://zmadaah.github.io/orcavoz/";
+const v = id => document.getElementById(id).value.trim();
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = `Quero entrar na lista do OrçaVoz no WhatsApp.\nNome: ${v("nome")}\nProfissão: ${v("prof")}\nCidade: ${v("cidade")}\nOrçamentos por semana: ${v("orc")}`;
+  const url = "https://wa.me/" + WAITLIST_WHATSAPP + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank", "noopener");
+  document.getElementById("ok").style.display = "block";
+});
+document.getElementById("share").addEventListener("click", e => {
+  e.preventDefault();
+  const txt = "Olha isso: você fala o orçamento e ele monta o PDF com Pix pra mandar no WhatsApp. Grátis e sem cadastro: " + APP_URL + "?ref=indicacao";
+  if (navigator.share) navigator.share({ text: txt }).catch(()=>{});
+  else window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+});
+</script>
+</body>
+</html>

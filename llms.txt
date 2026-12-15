@@ -1,0 +1,11 @@
+# OrçaVoz
+
+> Aplicativo web gratuito, em português, para prestadores de serviço no Brasil (eletricista, encanador, pedreiro, pintor, técnico de ar-condicionado, diarista). A pessoa fala o orçamento em voz alta, confere os itens e envia ao cliente pelo WhatsApp um PDF com QR Code Pix e Pix copia e cola.
+
+- Grátis, sem cadastro, sem servidor: os dados ficam no celular do usuário.
+- O pagamento vai direto para a chave Pix do prestador; o OrçaVoz não intermedia dinheiro.
+- Funciona no Android (microfone do Chrome) e no iPhone (ditado do teclado).
+
+## Links
+- [Abrir o app](https://zmadaah.github.io/orcavoz/): fazer um orçamento agora
+- [Página e lista de espera](https://zmadaah.github.io/orcavoz/lista/): versão dentro do WhatsApp (mandar áudio, receber PDF)
