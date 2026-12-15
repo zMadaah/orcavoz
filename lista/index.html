@@ -93,6 +93,19 @@
   details p { color:var(--muted); margin:8px 0 0; }
   footer { padding:32px 0 48px; color:var(--muted); font-size:14px; text-align:center; }
   @media (max-width:760px){ .hero { grid-template-columns:1fr; } .steps { grid-template-columns:1fr; } .form { grid-template-columns:1fr; } }
+  .pro { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:start; }
+  .plan { background:#fff; border:2px solid var(--brand); border-radius:16px; padding:28px; position:relative; }
+  .plan .tag { position:absolute; top:-14px; left:24px; background:var(--brand); color:#fff; font-size:13px; font-weight:700; padding:4px 10px; border-radius:99px; letter-spacing:.3px; }
+  .price { font-size:44px; font-weight:800; letter-spacing:-1px; margin:8px 0 4px; }
+  .price small { font-size:17px; font-weight:500; color:var(--muted); }
+  .plan ul { margin:16px 0 20px; padding-left:20px; } .plan li { margin:6px 0; }
+  .free { background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .pick { display:flex; gap:8px; flex-wrap:wrap; } .pick label { margin:0; }
+  .pick input { position:absolute; opacity:0; width:1px; height:1px; }
+  .pick span { display:inline-block; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); cursor:pointer; font-size:15px; }
+  .pick input:checked + span { border-color:var(--brand); background:var(--soft); color:var(--brand-dark); font-weight:700; }
+  .pick input:focus-visible + span { outline:2px solid var(--brand); outline-offset:2px; }
+  @media (max-width:760px){ .pro { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -143,6 +156,37 @@
   </div>
 </section>
 
+<section id="pro">
+  <div class="wrap">
+    <h2>Em breve: OrçaVoz Pro</h2>
+    <p class="lead">Para quem quer fechar mais e receber melhor. O que você usa hoje continua grátis.</p>
+    <div class="pro">
+      <div class="plan">
+        <div class="tag">PREÇO DE FUNDADOR</div>
+        <h3 style="margin:8px 0 0;font-size:22px">OrçaVoz Pro</h3>
+        <div class="price"><span id="preco">R$ 29</span><small> por mês</small></div>
+        <div class="small">Primeiro mês grátis para quem entrar na lista. Cancele quando quiser.</div>
+        <ul>
+          <li><b>Aviso quando o cliente abre</b> o orçamento</li>
+          <li><b>Lembrete automático</b> para quem não respondeu</li>
+          <li><b>Sua logo e suas cores</b> no PDF</li>
+          <li><b>Cliente parcela no cartão</b> e você recebe o sinal no Pix</li>
+          <li><b>Controle do que fechou e recebeu</b>, com relatório para o MEI</li>
+          <li>Orçamentos ilimitados</li>
+        </ul>
+        <a class="btn primary" href="#lista" id="quero-pro" style="display:block;text-align:center">Quero o Pro</a>
+      </div>
+      <div class="free">
+        <h3 style="margin:0 0 4px;font-size:20px">Grátis</h3>
+        <div class="price" style="font-size:32px">R$ 0</div>
+        <ul style="padding-left:20px;margin:12px 0 0">
+          <li>Orçamento por voz</li><li>PDF com QR Code Pix</li><li>Envio pelo WhatsApp</li><li>Sem cadastro</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="lista">
   <div class="wrap">
     <h2>Lista de espera: OrçaVoz dentro do WhatsApp</h2>
@@ -155,6 +199,14 @@
       <div><label for="cidade">Cidade</label><input id="cidade" required autocomplete="address-level2"></div>
       <div><label for="orc">Quantos orçamentos manda por semana?</label>
         <select id="orc"><option>1 a 5</option><option>6 a 15</option><option>Mais de 15</option></select></div>
+      <div class="full"><label>Você assinaria o Pro por <b id="preco2">R$ 29</b> por mês?</label>
+        <div class="pick" role="radiogroup">
+          <label><input type="radio" name="pro" value="sim"><span>Sim, assinaria</span></label>
+          <label><input type="radio" name="pro" value="talvez mais barato"><span>Só se fosse mais barato</span></label>
+          <label><input type="radio" name="pro" value="nao"><span>Não, o grátis me basta</span></label>
+        </div></div>
+      <div class="full"><label for="pagaria">Quanto seria justo por mês, na sua opinião?</label>
+        <select id="pagaria"><option value="">Prefiro não dizer</option><option>R$ 9</option><option>R$ 19</option><option>R$ 29</option><option>R$ 39</option><option>R$ 49 ou mais</option></select></div>
       <div class="full"><button type="submit" id="btn">Quero entrar na lista</button>
         <p class="small">Usamos seu e-mail só para avisar quando a versão no WhatsApp abrir e para criar sua conta. Sem spam. Para sair da lista, é só responder qualquer e-mail nosso pedindo.</p></div>
     </form>
@@ -180,6 +232,15 @@
 // E-mail que recebe as inscrições (via FormSubmit: na 1ª inscrição chega um e-mail de ativação; depois pode trocar pelo código aleatório que eles enviam).
 const WAITLIST_EMAIL = "";
 const APP_URL = "https://zmadaah.github.io/orcavoz/";
+// Teste de preço: cada visitante vê um dos 3 preços, sempre o mesmo no mesmo aparelho.
+const PRECOS = [19, 29, 39];
+let PRECO = +localStorage.getItem("ov_preco");
+if (!PRECOS.includes(PRECO)) { PRECO = PRECOS[Math.floor(Math.random() * PRECOS.length)]; localStorage.setItem("ov_preco", PRECO); }
+document.getElementById("preco").textContent = document.getElementById("preco2").textContent = "R$ " + PRECO;
+document.getElementById("quero-pro").addEventListener("click", () => {
+  localStorage.setItem("ov_click_pro", "1");
+  const r = document.querySelector('input[name="pro"][value="sim"]'); if (r) r.checked = true;
+});
 const v = id => document.getElementById(id).value.trim();
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
@@ -191,7 +252,9 @@ document.getElementById("f").addEventListener("submit", async e => {
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ _subject: "Nova inscrição OrçaVoz: " + v("prof"), _template: "table", _captcha: "false",
         nome: v("nome"), email: v("email"), profissao: v("prof"), cidade: v("cidade"), orcamentos_semana: v("orc"),
-        origem: new URLSearchParams(location.search).get("ref") || "direto" })
+        origem: new URLSearchParams(location.search).get("ref") || "direto",
+        preco_visto: "R$ " + PRECO, clicou_quero_pro: localStorage.getItem("ov_click_pro") ? "sim" : "nao",
+        assinaria_pro: (document.querySelector('input[name="pro"]:checked') || {}).value || "sem resposta", preco_justo: v("pagaria") || "sem resposta" })
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
